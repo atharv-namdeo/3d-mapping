@@ -111,7 +111,7 @@ docs/           Round 2 write-up, capture SOP, training guide; docs/round1/ = Ro
 datasets/       hostel training data and the trained splat
 submission/     Round 2 submission document
 monomap/        Round 1 pipeline and the PoseCam Android app (monomap/android/PoseCam)
-index.html      project landing page (Round 1 overview, links to the app)
+index.html      project website (Round 2); round1.html = the Round 1 page
 ```
 
 ## Third-party software
