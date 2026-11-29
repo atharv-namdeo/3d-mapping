@@ -35,7 +35,7 @@ browser with nothing to install.
 | Routes keep body clearance | every route sampled every 2 cm in the tests, for every place in every shipped scene |
 | Route length | within 5 % of the exact 8-connected shortest path |
 | Planning time | 1–2 ms (home), ~35 ms for a 24 m route on a 347 × 504 grid |
-| Hostel photoreal splat, 137 held-out frames | PSNR 24.5 dB, SSIM 0.85, LPIPS 0.25; median 4.3 cm from the fused geometry |
+| Hostel photoreal splat, 137 held-out frames | LPIPS 0.23, colour-corrected PSNR 23.6 dB, SSIM 0.82; median 3.9 cm from the fused geometry |
 
 ## Run it
 

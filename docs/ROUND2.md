@@ -87,11 +87,15 @@ video is recorded from the real app with `node scripts/record_demo.cjs` (see the
   `calibration.ceilingHeight` from one tape measurement (see [CAPTURE_SOP.md](CAPTURE_SOP.md));
   `navkit` then derives the scale from the ceiling plane, tested to within 1 % on ground truth.
 - **The hostel's photoreal view is a Gaussian splat trained by a teammate on their own NVIDIA GPU**
-  (`scripts/train_splat_local.py`: Nerfstudio splatfacto, 30,000 steps, directly on the 1,376 PoseCam
-  frames and ARCore poses — no COLMAP). On 137 held-out frames: **PSNR 24.5 dB, SSIM 0.85, LPIPS 0.25**
-  (`datasets/hostel_training/eval.json`). It lands on the scan without manual alignment: confident
-  Gaussians are a median 4.3 cm from the fused geometry. Detail is limited by PoseCam's 640×480 frames;
-  a 4K video of the same walk would be sharper. The raw points stay available (button **Points**, key `P`).
+  (`scripts/train_splat_local.py --quality high`: Nerfstudio splatfacto, 50,000 steps, directly on the
+  1,376 PoseCam frames and ARCore poses — no COLMAP — with per-photo exposure correction (bilateral grid),
+  camera-pose refinement and scale regularisation). On 137 held-out frames: **LPIPS 0.23,
+  colour-corrected PSNR 23.6 dB, SSIM 0.82** (`datasets/hostel_training/eval.json`). The plain 30,000-step
+  run had a higher PSNR (24.5 dB, `eval_standard_30k.json`) but looked worse: the held-out frames keep
+  their raw ARCore poses, which penalises a pose-refined model, and 35 % of its Gaussians were
+  needle-shaped (now 0.9 %), which shows as streaks away from the walked path. It lands on the scan
+  without manual alignment: confident Gaussians are a median 3.9 cm from the fused geometry (4.3 cm
+  before). Detail is limited by the 640×480 frames; PoseCam can record 1280×720, which the pipeline supports. The raw points stay available (button **Points**, key `P`).
 - In the hostel lobby, noisy depth separates the space in front of the lifts from the rest by a gap
   narrower than a person, so the Lifts label marks the waiting spot just in front of the doors.
 - **The hostel upload has frames 0–5,499 of 6,908**, so the last ~47 s of the walk (the final corridor

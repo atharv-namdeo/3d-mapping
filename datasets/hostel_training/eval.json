@@ -1,17 +1,23 @@
 {
   "experiment_name": "hostel",
   "method_name": "splatfacto",
-  "checkpoint": "D:\\Antigravity\\Projects\\Namma Space\\3d-mapping\\training\\outputs\\hostel\\splatfacto\\2026-11-26_163054\\nerfstudio_models\\step-000029999.ckpt",
+  "checkpoint": "step-000049999.ckpt",
   "results": {
-    "psnr": 24.516433715820312,
-    "psnr_std": 2.726425886154175,
-    "ssim": 0.847049355506897,
-    "ssim_std": 0.05275645852088928,
-    "lpips": 0.25137507915496826,
-    "lpips_std": 0.06885596364736557,
-    "num_rays_per_sec": 19957860.0,
-    "num_rays_per_sec_std": 2931783.0,
-    "fps": 64.96699523925781,
-    "fps_std": 9.543563842773438
+    "psnr": 21.57954978942871,
+    "psnr_std": 2.221447467803955,
+    "ssim": 0.8177152872085571,
+    "ssim_std": 0.06122717261314392,
+    "lpips": 0.23520825803279877,
+    "lpips_std": 0.061393558979034424,
+    "cc_psnr": 23.559093475341797,
+    "cc_psnr_std": 2.460796356201172,
+    "cc_ssim": 0.8227462768554688,
+    "cc_ssim_std": 0.061369918286800385,
+    "cc_lpips": 0.22764533758163452,
+    "cc_lpips_std": 0.061377208679914474,
+    "num_rays_per_sec": 6621897.0,
+    "num_rays_per_sec_std": 929308.125,
+    "fps": 21.555654525756836,
+    "fps_std": 3.0250916481018066
   }
 }
