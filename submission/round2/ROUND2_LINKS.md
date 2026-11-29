@@ -12,7 +12,7 @@ The organised master document for the Drive folder is **[Round2_Submission.pdf](
 
 ## Drive folder checklist
 
-- [ ] `Round2_Submission.pdf` — fill in the Team ID on page 1 first
+- [x] `Round2_Submission.pdf` — Team ID TM-EB77AB937DF (Cyberforge) on page 1
 - [ ] `namma_space_round2_demo.mp4`
 - [ ] Folder shared as "Anyone with the link can view"
 - [ ] Open the live app once on a laptop and a phone just before submitting
