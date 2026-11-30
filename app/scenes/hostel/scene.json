@@ -31,5 +31,6 @@
       23.1
     ],
     "yawDeg": 180
-  }
+  },
+  "tour": { "search": "nearest fire extinguisher", "goTo": "staircase" }
 }

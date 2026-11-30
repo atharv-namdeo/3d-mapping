@@ -88,6 +88,48 @@ class App {
     this.#loop();
     this.#loadVisual(base, nav.assets);
     this.#openDeepLink();
+    this.#setupTour();
+  }
+
+  /**
+   * "Try it": on a first visit, one click demonstrates each feature with this scene's own
+   * examples (scene.json → tour: { search, goTo }). Not shown for deep links, recordings,
+   * or once closed; the help panel can bring it back.
+   */
+  #setupTour() {
+    const tour = this.scene.tour;
+    const target = tour && this.store.get(tour.goTo);
+    if (!tour?.search || !target) return;
+    const storage = safeStorage();
+    const box = $('#tour');
+    $('#tour-search').textContent = `“${tour.search}”`;
+    $('#tour-go-title').textContent = `Take me to ${target.name}`;
+    $('#tour-go').textContent = 'Route around obstacles, then auto-walk';
+    const close = () => { box.hidden = true; storage?.setItem('namma-space:tour-closed', '1'); };
+    box.addEventListener('click', (e) => {
+      const act = e.target.closest('[data-act]')?.dataset.act;
+      if (e.target.closest('[data-close]')) close();
+      else if (act === 'search') {
+        this.searchUI.input.value = tour.search;
+        this.searchUI.focus();
+        this.searchUI.refresh();
+        $('#tour-search').textContent = 'Ranked by walking distance. Enter = route, Shift+Enter = jump';
+      } else if (act === 'go') {
+        this.searchUI.close();
+        this.go(target);
+        if (this.navigator.active && !this.director.autopilot) this.toggleAutopilot();
+        toast('Auto-walking the route. Press Esc to stop, or take over with W A S D', 'info', 6000);
+      } else if (act === 'nav') {
+        this.toggleNavOverlay();
+        const on = $('#btn-nav').classList.contains('is-on');
+        $('#tour-nav-title').textContent = on ? 'Hide the walkable floor' : 'Show the walkable floor';
+        e.target.closest('[data-act]').classList.toggle('is-on', on);
+      }
+    });
+    const help = $('#help-tour');
+    help.hidden = false;
+    help.addEventListener('click', () => { $('#help').hidden = true; box.hidden = false; });
+    if (!params.has('capture') && !params.has('poi') && !storage?.getItem('namma-space:tour-closed')) box.hidden = false;
   }
 
   /**
