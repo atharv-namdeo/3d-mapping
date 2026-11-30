@@ -1,99 +1,438 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Namma Space — Round 2 Submission</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Namma Space · Round 2 submission · Team Cyberforge</title>
 <style>
-  @page { size: A4; margin: 16mm 16mm 18mm; }
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #141a24; --ink-2: #3b4454; --muted: #667085; --line: #e1e5ec; --panel: #f5f7fa;
+    --blue: #2f6fe0; --coral: #e5484d; --green: #2f9e66; --amber: #d98a0b;
+  }
   * { box-sizing: border-box; }
-  body { font: 10.5pt/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1a1f2b; margin: 0; }
-  h1 { font-size: 22pt; margin: 0 0 2mm; letter-spacing: -0.01em; }
-  h2 { page-break-after: avoid; font-size: 13pt; margin: 8mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 1.5px solid #dfe4ee; }
-  h3 { font-size: 11pt; margin: 4mm 0 1.5mm; }
-  p { margin: 0 0 2.5mm; }
-  a { color: #1d5fd1; text-decoration: none; word-break: break-all; }
-  .head { display: flex; align-items: center; gap: 5mm; margin-bottom: 4mm; }
-  .mark { width: 15mm; height: 15mm; border-radius: 4mm; background: linear-gradient(135deg, #4d9bff, #7a5cff); color: #fff; font: 800 20pt/15mm system-ui; text-align: center; flex: none; }
-  .sub { color: #5b6475; }
-  table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; }
-  th, td { text-align: left; vertical-align: top; padding: 2mm 2.5mm; border-bottom: 1px solid #e6e9f0; }
-  th { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.04em; color: #5b6475; background: #f5f7fb; }
-  td:first-child { font-weight: 600; width: 34%; }
-  .links td:last-child { font-size: 10pt; }
-  .pill { display: inline-block; padding: 0.4mm 2mm; border-radius: 3mm; font-size: 8.5pt; font-weight: 700; }
-  .ok { background: #dcfce7; color: #166534; } .todo { background: #fef3c7; color: #92400e; }
-  ol, ul { margin: 0 0 3mm; padding-left: 5.5mm; } li { margin: 0 0 1.2mm; }
-  kbd { font: 600 8.5pt ui-monospace, monospace; padding: 0.2mm 1.4mm; border: 1px solid #cfd5e1; border-radius: 1mm; background: #f5f7fb; }
-  code { font: 9pt ui-monospace, monospace; background: #f1f3f8; padding: 0.2mm 1mm; border-radius: 1mm; }
-  .note { padding: 3mm 4mm; border-left: 3px solid #4d9bff; background: #f3f7ff; border-radius: 1.5mm; margin: 2mm 0 3mm; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
-  .stat b { display: block; font-size: 15pt; color: #1d5fd1; }
-  tr, .stat, li { page-break-inside: avoid; }
-  .stat { padding: 2.5mm 3mm; border: 1px solid #e6e9f0; border-radius: 2mm; }
-  .break { page-break-before: always; }
-  footer { margin-top: 6mm; color: #8a93a5; font-size: 8.5pt; }
-</style></head>
+  html, body { margin: 0; background: #fff; color: var(--ink); font-family: "Inter", system-ui, sans-serif; font-size: 9.2pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 13mm 15mm 11mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .run { display: flex; justify-content: space-between; font-size: 7.4pt; color: var(--muted); letter-spacing: .02em; border-bottom: 1px solid var(--line); padding-bottom: 2.2mm; margin-bottom: 6mm; }
+  .run b { color: var(--ink-2); font-weight: 600; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 7.2pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2.2mm; }
+  h1, h2, h3 { font-family: "Inter Display", "Inter", sans-serif; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 19pt; font-weight: 650; line-height: 1.15; }
+  h3 { font-size: 10.5pt; font-weight: 650; margin-bottom: 1.2mm; }
+  p { margin: 0 0 2mm; }
+  .lead { font-size: 10.2pt; color: var(--ink-2); max-width: 165mm; margin: 2mm 0 5mm; }
+  .kicker { font-size: 8pt; font-weight: 600; color: var(--blue); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1.6mm; }
+  .muted { color: var(--muted); }
+  .num { font-variant-numeric: tabular-nums; }
+  kbd { font: 600 7.4pt/1 ui-monospace, Menlo, monospace; border: 1px solid #cfd5df; border-bottom-width: 2px; border-radius: 3px; padding: 1px 4px; background: #fff; }
+  code { font: 7.8pt ui-monospace, Menlo, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; }
+  a { color: var(--blue); text-decoration: none; }
+
+  figure { margin: 0; }
+  .shot { position: relative; border-radius: 2.2mm; overflow: hidden; border: 1px solid #d3d9e2; background: #0b0d12; }
+  .shot img { display: block; width: 100%; }
+  figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 1.6mm; line-height: 1.4; }
+  figcaption b { color: var(--ink); font-weight: 600; }
+  .pin { position: absolute; width: 5.6mm; height: 5.6mm; margin: -2.8mm 0 0 -2.8mm; border-radius: 50%; background: var(--coral); color: #fff; font: 700 8pt/5.6mm "Inter", sans-serif; text-align: center; box-shadow: 0 0 0 1.2px #fff, 0 1px 4px rgba(0,0,0,.45); }
+  .legend { display: grid; gap: 2.5mm 5mm; margin-top: 3mm; }
+  .legend > div { display: flex; gap: 2.2mm; align-items: flex-start; font-size: 8.4pt; color: var(--ink-2); }
+  .legend .dot { flex: none; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--coral); color: #fff; font: 700 7pt/4.6mm "Inter", sans-serif; text-align: center; margin-top: .3mm; }
+  .legend b { color: var(--ink); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 2.2mm; padding: 3.6mm 4mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 2mm; }
+  .chip { font-size: 7.6pt; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: .6mm 2.6mm; color: var(--ink-2); }
+  .chip b { color: var(--ink); }
+
+  /* cover */
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5mm; }
+  .brand { display: flex; align-items: center; gap: 3.2mm; }
+  .mark { width: 11mm; height: 11mm; border-radius: 3mm; background: var(--blue); color: #fff; font: 800 15pt/11mm "Inter Display", sans-serif; text-align: center; }
+  .cover h1 { font-size: 30pt; font-weight: 700; line-height: 1; }
+  .team { text-align: right; font-size: 8.4pt; color: var(--ink-2); line-height: 1.5; }
+  .team b { font-size: 10pt; color: var(--ink); }
+  .tagline { font-family: "Inter Display", sans-serif; font-size: 15pt; font-weight: 550; line-height: 1.25; max-width: 170mm; margin: 0 0 5mm; letter-spacing: -.01em; }
+  .tagline span { color: var(--muted); }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 6mm; }
+  .link { display: flex; gap: 2.6mm; align-items: center; border: 1px solid var(--line); border-radius: 2.4mm; padding: 2.6mm; min-width: 0; }
+  .link img { width: 16mm; height: 16mm; flex: none; }
+  .link b { display: block; font-size: 9.4pt; }
+  .link span { display: block; font-size: 7.4pt; color: var(--muted); line-height: 1.35; margin-top: .6mm; }
+  .link .url { color: var(--ink-2); font-weight: 500; white-space: nowrap; font-size: 7pt; }
+  .check { margin-top: 5mm; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 3mm; align-items: stretch; }
+  .check .title { font-weight: 650; font-size: 9.6pt; padding-right: 2mm; align-self: center; line-height: 1.25; }
+  .step { border-left: 2px solid var(--blue); padding: .6mm 0 .6mm 3mm; font-size: 8.3pt; color: var(--ink-2); }
+  .step b { display: block; color: var(--ink); font-size: 8.8pt; }
+
+  .reqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 5mm; }
+  .req { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 2.4mm; padding: 3mm 3.4mm 3mm 3.4mm; }
+  .req b { display: block; font-size: 9pt; line-height: 1.25; margin: 0 12mm 1mm 0; }
+  .req span { font-size: 7.8pt; color: var(--ink-2); }
+  .req .pg { position: absolute; right: 3mm; top: 2.6mm; font: 700 8pt "Inter", sans-serif; color: var(--blue); background: #eaf1fd; border-radius: 99px; padding: .4mm 2mm; }
+  /* pipeline */
+  .flow { display: grid; grid-template-columns: 1.05fr 1.05fr .78fr .92fr; gap: 3.2mm; align-items: start; }
+  .tile .img { height: 66mm; border-radius: 2mm; overflow: hidden; border: 1px solid #d3d9e2; background: #10131a; display: flex; align-items: center; justify-content: center; }
+  .tile .img.light { background: #fff; }
+  .tile .img img { height: 100%; width: 100%; object-fit: cover; display: block; }
+  .tile .img img.contain { object-fit: contain; }
+  .tile .n { display: flex; align-items: center; gap: 1.8mm; margin: 2.2mm 0 .8mm; font-weight: 650; font-size: 9pt; }
+  .tile .n i { font-style: normal; width: 4.8mm; height: 4.8mm; border-radius: 50%; background: var(--ink); color: #fff; font-size: 7pt; line-height: 4.8mm; text-align: center; }
+  .tile p { font-size: 7.8pt; color: var(--ink-2); margin: 0; line-height: 1.38; }
+  .t { display: inline-block; margin-top: 1.4mm; font-size: 7pt; font-weight: 600; color: var(--blue); background: #eaf1fd; border-radius: 99px; padding: .3mm 2mm; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 1.5mm 4mm; font-size: 8.2pt; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-weight: 600; }
+
+  /* how-it-works chain */
+  .chain { display: grid; grid-template-columns: 1fr 5mm 1fr 5mm 1fr; align-items: stretch; }
+  .chain .c { background: #fff; border: 1px solid var(--line); border-radius: 2mm; padding: 2.4mm 2.8mm; font-size: 7.8pt; color: var(--ink-2); }
+  .chain .c b { display: block; color: var(--ink); font-size: 8.4pt; margin-bottom: .6mm; }
+  .chain .arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10pt; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 8.2pt; }
+  th { text-align: left; font-size: 7pt; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--ink); padding: 0 2mm 1.4mm 0; }
+  td { border-bottom: 1px solid var(--line); padding: 1.35mm 2mm 1.35mm 0; vertical-align: top; }
+  td.q { font-family: ui-monospace, Menlo, monospace; font-size: 7.8pt; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 6.8pt; font-weight: 650; border-radius: 99px; padding: .2mm 1.8mm; background: #eef0f4; color: var(--ink-2); }
+  .tag.typo { background: #fdf0dc; color: #8a5300; } .tag.alias { background: #e8f0fd; color: #1f4fae; } .tag.walk { background: #e3f4ea; color: #1e6b43; } .tag.cat { background: #f3e8fd; color: #6b2fa8; }
+
+  .film { display: grid; grid-template-columns: 54mm 12mm 54mm; align-items: center; justify-content: start; }
+  .film .arrow { text-align: center; font-size: 7pt; color: var(--muted); line-height: 1.2; }
+  .film .arrow b { display: block; font-size: 13pt; color: var(--ink); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2mm; }
+  .stat { border: 1px solid var(--line); border-radius: 2.2mm; padding: 3.4mm; }
+  .stat .v { font-family: "Inter Display", sans-serif; font-size: 20pt; font-weight: 650; letter-spacing: -.02em; line-height: 1; }
+  .stat .v small { font-size: 10pt; color: var(--muted); font-weight: 600; margin-left: .6mm; }
+  .stat p { font-size: 7.6pt; color: var(--ink-2); margin: 1.8mm 0 0; line-height: 1.35; }
+  ul.tight { margin: 0; padding-left: 4mm; }
+  ul.tight li { margin-bottom: 1.2mm; font-size: 8.2pt; color: var(--ink-2); }
+  ul.tight li b { color: var(--ink); }
+  .swatch { display: inline-block; width: 3mm; height: 3mm; border-radius: .6mm; vertical-align: -.4mm; margin-right: 1mm; border: 1px solid rgba(0,0,0,.12); }
+  pre.tree { font: 7.4pt/1.5 ui-monospace, Menlo, monospace; margin: 0; color: var(--ink-2); }
+</style>
+</head>
 <body>
-<div class="head"><div class="mark">N</div>
-  <div><h1>Namma Space — Round 2 Submission</h1>
-  <div class="sub">POI tagging · spatial search · obstacle-aware desktop navigation<br>Techfest 2026-27, IIT Bombay · Team <b>Cyberforge</b> · Team ID: <b>TM-EB77AB937DF</b></div></div></div>
 
-<h2>1. Links</h2>
-<table class="links">
-  <tr><th>Deliverable</th><th>Link</th></tr>
-  <tr><td>Live web app</td><td><a href="https://atharv-namdeo.github.io/3d-mapping/app/">https://atharv-namdeo.github.io/3d-mapping/app/</a><br><span class="sub">Zero install. Desktop: Chrome, Edge, Firefox or Safari. Also works on phones (touch controls).<br>On first open, a “Try it” card runs each feature in one click: a search, a route with auto-walk, and the walkable floor.</span></td></tr>
-  <tr><td>Code repository (POI + navigation)</td><td><a href="https://github.com/atharv-namdeo/3d-mapping">https://github.com/atharv-namdeo/3d-mapping</a> — branch <code>main</code><br><span class="sub">Web app: <code>app/</code> · pipeline: <code>navkit/</code> · tests: <code>tests/</code> · technical notes: <code>docs/ROUND2.md</code></span></td></tr>
-  <tr><td>Demonstration video</td><td><b>namma_space_round2_demo.mp4</b> in this Drive folder (3 min 15 s)<br>Also online: <a href="https://atharv-namdeo.github.io/3d-mapping/assets/videos/namma_space_round2_demo.mp4">…/assets/videos/namma_space_round2_demo.mp4</a><br><span class="sub">Recorded from the real app, frame by frame (<code>scripts/record_demo.cjs</code>).</span></td></tr>
-  <tr><td>Direct: our hostel capture</td><td><a href="https://atharv-namdeo.github.io/3d-mapping/app/?scene=hostel">…/app/?scene=hostel</a> · routed to the stairs: <a href="https://atharv-namdeo.github.io/3d-mapping/app/?scene=hostel&poi=staircase">…/app/?scene=hostel&amp;poi=staircase</a></td></tr>
-  <tr><td>Direct: venue-scale scene</td><td><a href="https://atharv-namdeo.github.io/3d-mapping/app/?scene=office">…/app/?scene=office</a> <span class="sub">(synthetic benchmark with ground truth)</span></td></tr>
-  <tr><td>Automated tests (CI)</td><td><a href="https://github.com/atharv-namdeo/3d-mapping/actions">https://github.com/atharv-namdeo/3d-mapping/actions</a></td></tr>
-  <tr><td>Project website</td><td><a href="https://atharv-namdeo.github.io/3d-mapping/">https://atharv-namdeo.github.io/3d-mapping/</a> — demo and capture videos, results, all Round 2 documents<br><span class="sub">Round 1 page: <a href="https://atharv-namdeo.github.io/3d-mapping/round1.html">…/round1.html</a></span></td></tr>
-</table>
+<!-- ───────────────────────────── 1 · COVER ───────────────────────────── -->
+<section class="page cover">
+  <div class="run"><span>IIT Bombay Techfest 2026–27 · Intelligent Spatial Engine Challenge · <b>Round 2: POIs &amp; Navigation</b></span><span>Page 1 of 6</span></div>
 
-<h2>2. Round 2 requirements → where to see them</h2>
-<table>
-  <tr><th>Requirement (problem statement)</th><th>Implementation · how to check in the app</th></tr>
-  <tr><td>Click on rooms or zones to reveal their names</td><td>Labels for objects, floor polygons for rooms. Click a label, anywhere inside a zone, or any floor spot → a card with name, category, containing room and walking distance.</td></tr>
-  <tr><td>POI tagging</td><td>In-browser editor (<kbd>E</kbd>): click to place, name, category, search aliases, draw a zone corner by corner, export <code>pois.json</code>. The pipeline also proposes unnamed furniture and open areas to label.</td></tr>
-  <tr><td>Spatial search with instant transition</td><td><kbd>/</kbd> then type. Tolerates typos (“dinning tabel”), aliases (“3-seater sofas”), categories and “nearest …”; ranked by <i>walking</i> distance. Moving through results previews the route; <kbd>Shift</kbd>+<kbd>Enter</kbd> flies straight there.</td></tr>
-  <tr><td>Active path-planning and navigation</td><td><kbd>Enter</kbd> or <b>Directions</b>: route ribbon with flowing chevrons, destination beacon, minimap, turn-by-turn HUD naming landmarks (“Turn left at Hallway painting”), auto-walk (<kbd>G</kbd>), re-routing when you leave the path, multi-stop trips in shortest order.</td></tr>
-  <tr><td>Optimal paths that stay on the floor and avoid obstacles</td><td>A* over the walkable floor detected in the scan, keeping the walker’s body clear (0.22 m radius; 0.38 m step-free option), preferring the middle of passages, then smoothed. Press <kbd>V</kbd> to see exactly what the planner considers walkable.</td></tr>
-  <tr><td>Free roaming without navigation</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + mouse drag (<kbd>F</kbd> for mouse-look), <kbd>Shift</kbd> to run; collisions slide along walls and furniture. Touch: left thumb walks, right thumb looks.</td></tr>
-</table>
+  <div class="cover-top">
+    <div class="brand"><div class="mark">N</div><h1>Namma Space</h1></div>
+    <div class="team"><b>Team Cyberforge</b><br>Team ID <b class="num">TM-EB77AB937DF</b></div>
+  </div>
+  <p class="tagline">Click a room, search for a place, and walk there. <span>All inside a 3D map of our hostel, captured with one phone walk and running in the browser.</span></p>
 
-<h2>3. Evaluation criteria</h2>
-<h3>Spatial indexing &amp; POI tagging</h3>
-<p>POIs are points or floor polygons in a metric, gravity-aligned frame. A hash grid answers radius and nearest queries; zones are bucketed by bounding box and confirmed by point-in-polygon. A click is resolved by marching the camera ray through the obstacle heightfield derived from the scan — no mesh is needed — then picking the point there, else the smallest zone containing it.</p>
-<h3>Pathfinding accuracy</h3>
-<p>The reconstruction is turned into a 5 cm walkability grid: a cell is walkable only if floor was <i>observed</i> there and nothing occupies the 0.12–1.8 m band above it. Unseen space is never assumed free. Routes are planned on cells with enough clearance for a body, so they cannot clip a table corner or squeeze through a gap narrower than a person.</p>
-<div class="grid">
-  <div class="stat"><b>0.01 %</b>of cells marked walkable are actually solid (synthetic office, exact ground truth)</div>
-  <div class="stat"><b>&lt; 0.5°</b>gravity error re-aligning a capture tilted 17° and scaled 0.21×</div>
-  <div class="stat"><b>every 2 cm</b>each test route is sampled and must keep body clearance</div>
-  <div class="stat"><b>≈ 75 ms</b>to plan the 76 m hostel route from the lobby to the stairs (laptop CPU, one core)</div>
-</div>
-<h3>Search UI &amp; transition</h3>
-<p>Results update on every keystroke with walking distance and time; unreachable places are labelled as such. Selecting previews the route; “Jump” flies the camera to a viewpoint chosen to face the place with a clear line of sight. Deep links (<code>?poi=…</code>) open the app already routed.</p>
-<h3>Code cleanliness &amp; repository setup</h3>
-<ul>
-  <li>No build step: ES modules served as static files. <code>python3 -m http.server</code> and open <code>/app/</code>.</li>
-  <li>Logic (<code>app/src/core</code>) is separate from rendering (<code>view</code>) and DOM (<code>ui</code>), so it runs and is tested in Node.</li>
-  <li>46 automated tests in GitHub Actions: 37 for grid, planner, search, spatial index, guidance and every shipped scene (each POI valid, searchable and reachable on foot); 9 for the pipeline against ground truth.</li>
-  <li>Reproducible: <code>python -m navkit build app/scenes/&lt;id&gt;</code> regenerates every derived file from the reconstruction.</li>
-</ul>
+  <figure>
+    <div class="shot">
+      <img src="img/shot_hero.jpg" alt="The live app: photoreal hostel corridor with a route on the floor">
+      <span class="pin" style="left:24%; top:6.5%">1</span>
+      <span class="pin" style="left:63.5%; top:30%">2</span>
+      <span class="pin" style="left:54%; top:84%">3</span>
+      <span class="pin" style="left:61.5%; top:49%">4</span>
+      <span class="pin" style="left:13.5%; top:76%">5</span>
+    </div>
+    <div class="legend" style="grid-template-columns: repeat(5, 1fr)">
+      <div><span class="dot">1</span><span><b>Search</b> in everyday words; results ranked by walking distance</span></div>
+      <div><span class="dot">2</span><span><b>Place card</b>: name, the room it is in, metres and seconds on foot</span></div>
+      <div><span class="dot">3</span><span><b>Route</b> drawn on the real floor, keeping clear of walls and objects</span></div>
+      <div><span class="dot">4</span><span><b>Labels</b> pinned to real things in the scan; click to open</span></div>
+      <div><span class="dot">5</span><span><b>Floor map</b> with your position and the route</span></div>
+    </div>
+  </figure>
 
-<h2>4. Pipeline</h2>
-<p><b>PoseCam capture</b> (our ARCore recorder: every frame’s pose in metres, gravity up) → <b>navkit posecam</b>, CPU only: per-frame depth (Depth Anything V2) placed with the ARCore poses; the depth scale is <i>measured</i> by triangulating image features against ARCore’s motion (hostel: 154 frame pairs, scale 0.572), cross-checked by the floor (phone 1.33 m above it); frames fuse into 4 cm voxels seen from ≥ 2 views → <b>navkit build</b>: floor plane, wall squaring, walkable grid + obstacle heightfield (the walked path counts as floor), automatic floor plan, web-ready points → <b>web app</b>. The hostel took ≈ 6 min of depth on 4 CPU cores and 10 s to build the navigation data. Gaussian-splat reconstructions go through the same <code>navkit build</code> for a photoreal view.</p>
+  <div class="links">
+    <div class="link"><img src="img/qr_app.png" alt=""><div><b>Live web app</b><span class="url">atharv-namdeo.github.io<br>/3d-mapping/app</span><span>Nothing to install. Works on phones too.</span></div></div>
+    <div class="link"><img src="img/qr_video.png" alt=""><div><b>Demo video, 3 min 15 s</b><span class="url">In this Drive folder,<br>and on the project site</span><span>Recorded from the live app.</span></div></div>
+    <div class="link"><img src="img/qr_repo.png" alt=""><div><b>Code · branch <code>main</code></b><span class="url">github.com/atharv-namdeo<br>/3d-mapping</span><span>App, pipeline, 48 tests in CI.</span></div></div>
+  </div>
 
-<h2>5. Scenes and honest limits</h2>
-<ul>
-  <li><b>Hostel</b> — <b>our own capture</b>: one 4-minute PoseCam walk (Nothing Phone A059), 174 m, lobby + three corridors, 179 m² of walkable floor, 19 tagged places and zones. Metric scale from ARCore. <b>Photoreal view:</b> a Gaussian splat trained on a teammate’s NVIDIA GPU directly from the PoseCam frames and ARCore poses (no COLMAP), with per-photo exposure correction and pose refinement: LPIPS 0.23, colour-corrected PSNR 23.6 dB on 137 held-out frames, aligned with the map to a median 3.9 cm. The raw points stay one click away (key P). The uploaded session had frames 0–5,499 of 6,908, so the last corridor leg is not mapped. Individual room numbers were not readable and are not yet tagged.</li>
-  <li><b>Home</b> — a Gaussian-splat scene from our teammate’s training workspace, kept as a photoreal example. Scale estimated (about ±10 %); splat scenes can instead use a one-measurement calibration (floor-to-ceiling height), tested to within 1 % on ground truth.</li>
-  <li><b>Office</b> — 24 m × 16 m, <b>synthetic</b>, built from a known layout to measure accuracy and show multi-room routing. Clearly labelled as synthetic in the app.</li>
-  <li>One flat floor per scene; stairs, ramps and tiered seating are not yet handled.</li>
-  <li>Round 1’s per-frame PoseCam clouds were too noisy to navigate (under 4 % of points on a floor plane). The fused, scale-measured pipeline above replaces them; the builder still rejects unusable input with an explanation instead of producing a bad map.</li>
-  <li>AR navigation (bonus) is planned for Round 3 and is not part of this submission.</li>
-</ul>
+  <div class="reqs">
+    <div class="req"><span class="pg">p.3</span><b>Click rooms and zones to reveal their names</b><span>Labels, floor outlines, the place card, and the tagging editor.</span></div>
+    <div class="req"><span class="pg">p.4</span><b>Spatial search with instant transition</b><span>Typos, other names, "nearest" on foot, and the one-key jump.</span></div>
+    <div class="req"><span class="pg">p.5</span><b>Obstacle-aware path visualisation</b><span>The walkable grid, A* with body clearance, and turn-by-turn.</span></div>
+  </div>
 
-<h2>6. Third-party software</h2>
-<p>three.js r167 (MIT); GaussianSplats3D 0.4.7 by Mark Kellogg (MIT) — vendored with licences in <code>app/vendor/</code>. Depth: Depth Anything V2 Metric-Indoor-Small (Apache-2.0) via PyTorch and Hugging Face Transformers; feature triangulation: OpenCV (Apache-2.0). Splat training (home scene): Nerfstudio (Apache-2.0). Build time: numpy, scipy (BSD), Pillow (HPND). Video assembly: FFmpeg; recording: Playwright (Apache-2.0).</p>
+  <div class="check">
+    <div class="title">Check it in<br>two minutes</div>
+    <div class="step"><b>1 · Open the app</b>A "Try it" card appears on the first visit. Click <i>Search</i>: "nearest fire extinguisher" lists both extinguishers by walking distance.</div>
+    <div class="step"><b>2 · Click "Take me to Staircase"</b>A 76 m route appears and auto-walk follows it, with turn-by-turn steps. Press <kbd>Esc</kbd> to stop.</div>
+    <div class="step"><b>3 · Switch scene to Office</b>A 24 × 16 m benchmark with known ground truth. Search "3-seater sofas", press <kbd>Enter</kbd>.</div>
+  </div>
 
-<footer>Namma Space · Round 2 · generated from <code>submission/round2/Round2_Submission.html</code> in the repository</footer>
-</body></html>
+  <div class="foot"><span>Namma Space · Round 2 submission</span><span>Project site: atharv-namdeo.github.io/3d-mapping</span></div>
+</section>
+
+<!-- ───────────────────────────── 2 · PIPELINE ───────────────────────────── -->
+<section class="page">
+  <div class="run"><span><b>Namma Space</b> · How the map is made</span><span>Team Cyberforge · TM-EB77AB937DF · Page 2 of 6</span></div>
+  <div class="kicker">The input</div>
+  <h2>From one phone walk to a map you can navigate</h2>
+  <p class="lead">Everything in this submission comes from a single 4-minute walk through our hostel with our own Android app, PoseCam. No laser scanner, no manual measuring, no hand-drawn floor plan.</p>
+
+  <div class="flow">
+    <div class="tile">
+      <div class="img"><img src="img/step_photo.jpg" alt=""></div>
+      <div class="n"><i>1</i>Record</div>
+      <p>PoseCam saves every frame with the phone's position from ARCore: real metres, gravity known.</p>
+      <span class="t">4 min walk · 174 m</span>
+    </div>
+    <div class="tile">
+      <div class="img"><img src="img/step_depth.png" alt=""></div>
+      <div class="n"><i>2</i>Depth per frame</div>
+      <p>A depth network estimates distance per pixel. Its scale is <b>measured</b>, by triangulating features against the phone's real motion.</p>
+      <span class="t">CPU · ~6 min</span>
+    </div>
+    <div class="tile">
+      <div class="img"><img src="img/step_fused.jpg" alt="" class="contain"></div>
+      <div class="n"><i>3</i>3D points</div>
+      <p>1,376 frames fused into 4 cm cells, kept only where 2+ frames agree. Seen from above.</p>
+      <span class="t">top-down view</span>
+    </div>
+    <div class="tile">
+      <div class="img light"><img src="img/tile_walkable.png" alt="" class="contain"></div>
+      <div class="n"><i>4</i>Walkable map</div>
+      <p><span class="swatch" style="background:#d6eede"></span>floor that was seen, <span class="swatch" style="background:#3b4252"></span>obstacles. Grey: the walk. Blue: a route to the Staircase.</p>
+      <span class="t">10 s to build</span>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:6mm; grid-template-columns: 1.25fr 1fr;">
+    <figure>
+      <div class="shot"><img src="img/shot_photoreal.jpg" alt="Photoreal view of the hostel lobby with labels"></div>
+      <figcaption><b>5 · Photoreal view.</b> A Gaussian splat trained on the same photos and positions (GPU, 50,000 steps, per-photo exposure correction and pose refinement). It needs no manual alignment: it sits on the map within 3.9 cm (median).</figcaption>
+    </figure>
+    <div class="box">
+      <h3>This capture, in numbers</h3>
+      <dl class="kv num">
+        <dt>Phone</dt><dd>Nothing Phone (A059), PoseCam</dd>
+        <dt>Walk</dt><dd>4 min, 174 m, lobby + 3 corridors</dd>
+        <dt>Frames used</dt><dd>1,376 (every 4th)</dd>
+        <dt>Depth scale</dt><dd>measured from 154 frame pairs</dd>
+        <dt>Phone height found</dt><dd>1.33 m above the floor</dd>
+        <dt>Walkable floor</dt><dd>179 m² on a 5 cm grid</dd>
+        <dt>Places tagged</dt><dd>19 places and zones</dd>
+        <dt>Splat vs map</dt><dd>3.9 cm median offset</dd>
+      </dl>
+      <p class="muted" style="font-size:7.6pt; margin:3mm 0 0">A cell counts as walkable only if floor was actually seen there and nothing stands 0.12–1.8 m above it. Space the phone never saw is never assumed free.</p>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:5mm; display:grid; grid-template-columns: auto 1fr; gap: 5mm; align-items:center;">
+    <h3 style="margin:0">Same pipeline,<br>three spaces</h3>
+    <div class="chips" style="margin:0">
+      <span class="chip"><b>Hostel</b> · our PoseCam capture · photoreal splat · 19 places</span>
+      <span class="chip"><b>Home</b> · phone capture, Gaussian splat · 11 places</span>
+      <span class="chip"><b>Office</b> · synthetic 24 × 16 m layout with exact ground truth · 28 places</span>
+    </div>
+  </div>
+
+  <div class="foot"><span>Open any scene from the selector at the top left of the app.</span><span>Source: <code>navkit/</code> (Python) · <code>docs/CAPTURE_SOP.md</code></span></div>
+</section>
+
+<!-- ───────────────────────────── 3 · POI TAGGING ───────────────────────────── -->
+<section class="page">
+  <div class="run"><span><b>Namma Space</b> · Requirement 1</span><span>Team Cyberforge · TM-EB77AB937DF · Page 3 of 6</span></div>
+  <div class="kicker">Requirement 1 · POI tagging</div>
+  <h2>Click a room, a zone or a thing to see its name</h2>
+  <p class="lead">Places are either points (a water cooler, the lifts) or floor outlines (a lobby, a corridor). Click a label, anywhere inside an outline, or any spot on the floor.</p>
+
+  <figure>
+    <div class="shot">
+      <img src="img/shot_card.jpg" alt="Clicking the Visitor seating label opens its card">
+      <span class="pin" style="left:51%; top:50%">1</span>
+      <span class="pin" style="left:67.5%; top:9%">2</span>
+      <span class="pin" style="left:57%; top:83%">3</span>
+    </div>
+    <div class="legend" style="grid-template-columns: repeat(3, 1fr)">
+      <div><span class="dot">1</span><span><b>Click the label</b> "Visitor seating" (or anywhere on those chairs)</span></div>
+      <div><span class="dot">2</span><span><b>Its card</b>: category, <i>in Lobby</i> (the zone it lies in), 6.7 m and 5 s on foot</span></div>
+      <div><span class="dot">3</span><span><b>Destination marker</b> where a route would end</span></div>
+    </div>
+  </figure>
+
+  <h3 style="margin-top:6mm">How one click becomes a name</h3>
+  <div class="chain">
+    <div class="c"><b>1. Ray from the camera</b>The click is cast into the scene from the eye position.</div>
+    <div class="arrow">→</div>
+    <div class="c"><b>2. First hit</b>Found by marching through the 5 cm obstacle heightfield, so it works on a splat with no mesh.</div>
+    <div class="arrow">→</div>
+    <div class="c"><b>3. Look-up</b>The place pinned there, else the smallest outline containing the point (hash grid + point-in-polygon).</div>
+  </div>
+
+  <div class="grid2" style="margin-top:6mm; grid-template-columns: 1.15fr 1fr; align-items:start">
+    <figure>
+      <div class="shot"><img src="img/shot_editor.jpg" alt="The tagging editor drawing a zone"></div>
+      <figcaption><b>Tagging a new venue needs no tools.</b> Press <kbd>E</kbd>, click the scene, type a name, a category and other names it is known by. Outlines are drawn corner by corner on the floor (yellow). The result is saved as one file, <code>pois.json</code>.</figcaption>
+    </figure>
+    <div>
+      <div class="box">
+        <h3>Placed from the capture itself</h3>
+        <p style="font-size:8.2pt; color:var(--ink-2)">The water cooler, the notice display and the window table were located by pointing at them in a PoseCam photo: the pixel's depth and the phone's pose give the 3D spot. We then checked in the app that each label lands on its object.</p>
+      </div>
+      <div class="box" style="margin-top:3.5mm">
+        <h3>What a place stores</h3>
+        <p style="font-size:8pt; color:var(--ink-2); margin:0">name · category · other names (<i>stairs</i>, <i>lift</i>, <i>3-seater sofa</i>) · description · 3D position · optional floor outline</p>
+      </div>
+      <div class="chips"><span class="chip"><b>19</b> hostel</span><span class="chip"><b>28</b> office</span><span class="chip"><b>11</b> home</span><span class="chip"><b>10</b> categories</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Try it: click any label in the hostel, or press <kbd>E</kbd> to tag.</span><span>Code: <code>app/src/core/spatial-index.js</code> · <code>app/src/ui/editor.js</code></span></div>
+</section>
+
+<!-- ───────────────────────────── 4 · SEARCH ───────────────────────────── -->
+<section class="page">
+  <div class="run"><span><b>Namma Space</b> · Requirement 2</span><span>Team Cyberforge · TM-EB77AB937DF · Page 4 of 6</span></div>
+  <div class="kicker">Requirement 2 · Spatial search with instant transition</div>
+  <h2>Type like you talk, then jump straight there</h2>
+  <p class="lead">Results update on every key press. "Nearest" means nearest <b>on foot</b>, measured along walkable floor, not in a straight line through walls.</p>
+
+  <figure>
+    <div class="shot">
+      <img src="img/shot_search.jpg" alt="Search results for nearest fire extinguisher">
+      <span class="pin" style="left:3.5%; top:9%">1</span>
+      <span class="pin" style="left:42.5%; top:28%">2</span>
+      <span class="pin" style="left:69%; top:22%">3</span>
+    </div>
+    <div class="legend" style="grid-template-columns: repeat(3, 1fr)">
+      <div><span class="dot">1</span><span><b>Half-typed:</b> "nearest fire exti" is enough</span></div>
+      <div><span class="dot">2</span><span><b>Ranked by walking distance:</b> 19 m vs 61 m</span></div>
+      <div><span class="dot">3</span><span><b>Card opens</b> with Directions and Jump there</span></div>
+    </div>
+  </figure>
+
+  <div class="grid2" style="margin-top:5mm; grid-template-columns: 1.3fr 1fr; align-items:start">
+    <div>
+      <h3>Real queries and what they return</h3>
+      <table>
+        <tr><th>Typed</th><th>First result</th><th>Why</th></tr>
+        <tr><td class="q">nearest drinking water</td><td>Water cooler</td><td><span class="tag walk">nearest on foot</span></td></tr>
+        <tr><td class="q">watr cooler</td><td>Water cooler</td><td><span class="tag typo">typo</span></td></tr>
+        <tr><td class="q">stairs</td><td>Staircase</td><td><span class="tag alias">other name</span></td></tr>
+        <tr><td class="q">tv</td><td>Digital notice display</td><td><span class="tag alias">other name</span></td></tr>
+        <tr><td class="q">3-seater sofas</td><td>Visitor sofa 5.7 m, Lounge sofas 21 m</td><td><span class="tag alias">the brief's own example</span></td></tr>
+        <tr><td class="q">pianno</td><td>Digital piano (home)</td><td><span class="tag typo">typo</span></td></tr>
+        <tr><td class="q">nearest coffee</td><td>Coffee machine (office)</td><td><span class="tag cat">category</span> <span class="tag walk">on foot</span></td></tr>
+      </table>
+      <p class="muted" style="font-size:7.4pt; margin-top:2mm">Matching: exact, prefix, substring, then edit distance with swapped letters; across names, other names, category words and descriptions. Filler like "take me to the" is ignored.</p>
+    </div>
+    <div>
+      <div class="shot" style="background:#1a1f29"><img src="img/shot_alias.jpg" alt="Search for stairs finds the Staircase"></div>
+      <figcaption><b>Other names:</b> "stairs" finds the Staircase, 57 m away on foot.</figcaption>
+      <div class="shot" style="margin-top:3.5mm"><img src="img/shot_sofas.jpg" alt="Search for 3-seater sofas in the office"></div>
+      <figcaption><b>The brief's example</b> in the office scene: both sofas, nearest first.</figcaption>
+    </div>
+  </div>
+
+  <h3 style="margin-top:3.5mm">Instant transition: <kbd>Shift</kbd>+<kbd>Enter</kbd> flies the camera to the result</h3>
+  <div class="film">
+    <div class="shot"><img src="img/jump_a.jpg" alt="Before the jump"></div>
+    <div class="arrow"><b>→</b>1.8 s</div>
+    <div class="shot"><img src="img/jump_b.jpg" alt="After the jump, at the staircase"></div>
+  </div>
+  <figcaption>Left: "stairs" typed in the east corridor. Right: 1.8 s later, standing at the Staircase window, 57 m away. <kbd>Enter</kbd> instead plans a walking route.</figcaption>
+
+  <div class="foot"><span>Search ranking: <code>app/src/core/search.js</code></span><span>Walking distances: one Dijkstra field from where you stand</span></div>
+</section>
+
+<!-- ───────────────────────────── 5 · PATHFINDING ───────────────────────────── -->
+<section class="page">
+  <div class="run"><span><b>Namma Space</b> · Requirement 3</span><span>Team Cyberforge · TM-EB77AB937DF · Page 5 of 6</span></div>
+  <div class="kicker">Requirement 3 · Obstacle-aware path visualisation</div>
+  <h2>Routes that stay on the floor and around obstacles</h2>
+  <p class="lead">The planner only walks where the scan saw floor, keeps a person's width clear of everything, and prefers the middle of a passage, like people do.</p>
+
+  <figure>
+    <img src="img/fig_planner.png" alt="Planner figure: raw grid path and final route on the office floor" style="width:100%; display:block">
+    <figcaption><b>Real planner output, office scene.</b> <span class="swatch" style="background:#d6eede"></span>walkable floor, <span class="swatch" style="background:#3b4252"></span>walls and furniture (darker = taller), <span class="swatch" style="background:#f59e0b"></span>A* path on the 5 cm grid, <span class="swatch" style="background:#2f6fe0"></span>final route. In the zoom, the light blue band is the walker's 0.44 m body width drawn to scale: it never touches an obstacle.</figcaption>
+  </figure>
+
+  <h3 style="margin-top:4.5mm">How a route is built</h3>
+  <div class="chain" style="grid-template-columns: 1fr 4mm 1fr 4mm 1fr 4mm 1fr">
+    <div class="c"><b>Walkable grid</b>5 cm cells; distance to the nearest obstacle stored for every cell.</div>
+    <div class="arrow">→</div>
+    <div class="c"><b>A* with clearance</b>Only cells with 0.22 m clearance; cost rises near walls, so paths keep to the middle.</div>
+    <div class="arrow">→</div>
+    <div class="c"><b>String pulling</b>Straight shortcuts between grid steps, each accepted only if the whole body stays clear.</div>
+    <div class="arrow">→</div>
+    <div class="c"><b>Rounded corners</b>Natural turns. A target inside furniture resolves to the nearest standing spot.</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; margin-top: 5mm; align-items:start">
+    <figure>
+      <div class="shot"><img src="img/shot_hud.jpg" alt="Turn-by-turn instruction"></div>
+      <figcaption><b>Turn-by-turn.</b> Distance, time, the next turn, and landmarks ("Turn left at Entry turnstiles"). Leave the route and it re-plans.</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="img/shot_stepfree.jpg" alt="Step-free route refused"></div>
+      <figcaption><b>Step-free width.</b> Routes keep a 0.76 m clear path; a door too narrow is refused instead of drawn.</figcaption>
+    </figure>
+    <figure>
+      <div class="shot"><img src="img/shot_trip.jpg" alt="Multi-stop trip"></div>
+      <figcaption><b>Multi-stop trips.</b> Add several places; they are visited in the shortest walking order.</figcaption>
+    </figure>
+  </div>
+
+  <div class="foot"><span>The hostel route to the Staircase (page 2, map 4) is 76 m and keeps the full 0.22 m clearance.</span><span>Code: <code>app/src/core/pathfinder.js</code> · <code>navkit/grid.py</code></span></div>
+</section>
+
+<!-- ───────────────────────────── 6 · RESULTS ───────────────────────────── -->
+<section class="page">
+  <div class="run"><span><b>Namma Space</b> · Verification</span><span>Team Cyberforge · TM-EB77AB937DF · Page 6 of 6</span></div>
+  <div class="kicker">Measured, not claimed</div>
+  <h2>How we know it works</h2>
+  <p class="lead">Accuracy is measured on the office scene, where the true layout is known exactly, and checked on every change by automated tests.</p>
+
+  <div class="stats num">
+    <div class="stat"><div class="v">0.01<small>%</small></div><p>of cells marked walkable are actually solid (exact ground truth). IoU 0.89.</p></div>
+    <div class="stat"><div class="v">≤ 5<small>%</small></div><p>longer than the exact shortest path on the grid, across the test maps.</p></div>
+    <div class="stat"><div class="v">48</div><p>automated tests in CI on every push: 37 for navigation and scenes, 11 for the pipeline.</p></div>
+    <div class="stat"><div class="v">3.9<small>cm</small></div><p>median offset between the photoreal splat and the map it is navigated on.</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:6mm; align-items:start">
+    <div>
+      <h3>What the tests check</h3>
+      <ul class="tight">
+        <li>Every route in every test is sampled <b>every 2 cm</b> and must keep the body clear of obstacles.</li>
+        <li>Every place in every shipped scene is <b>reachable on foot</b> from the start, and its own name finds it first.</li>
+        <li>A capture tilted 17° and scaled 0.21× is re-aligned to <b>under 0.5°</b> of gravity.</li>
+        <li>Search: typos, other names, "nearest", filler words; guidance: turns, arrival, re-routing, trip order.</li>
+      </ul>
+      <h3 style="margin-top:5mm">Known limits, stated plainly</h3>
+      <ul class="tight">
+        <li>The hostel capture covers the lobby and corridors; we did not enter rooms, and room numbers were not readable, so rooms are not yet tagged.</li>
+        <li>Photo detail is limited by the 640 × 480 capture. PoseCam can record 1280 × 720, and the pipeline already supports it.</li>
+        <li>The home scene's scale is estimated (about ±10 %). The office is synthetic and labelled as such in the app.</li>
+      </ul>
+    </div>
+    <div>
+      <figure>
+        <div class="shot" style="background:#0b0d12"><img src="img/shot_walkable.jpg" alt="Walkable area overlay of the hostel"></div>
+        <figcaption><b>What the planner sees</b>, in the app (<kbd>V</kbd>): green is walkable floor from the scan, amber marks tight spots.</figcaption>
+      </figure>
+      <div class="box" style="margin-top:4mm">
+        <h3>Where things are in the repository</h3>
+<pre class="tree">app/            web app, no build step
+  src/core/     grid, A*, search, guidance (tested in Node)
+  scenes/       hostel, home, office data
+navkit/         phone capture → walkable map (Python)
+tests/          JavaScript + Python tests
+docs/ROUND2.md  method, measurements, limits</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="links" style="margin-top:auto; margin-bottom:4mm">
+    <div class="link"><img src="img/qr_app.png" alt=""><div><b>Live web app</b><span class="url">atharv-namdeo.github.io<br>/3d-mapping/app</span></div></div>
+    <div class="link"><img src="img/qr_site.png" alt=""><div><b>Project site</b><span class="url">atharv-namdeo.github.io<br>/3d-mapping</span><span>Videos, results, documents.</span></div></div>
+    <div class="link"><img src="img/qr_repo.png" alt=""><div><b>Code</b><span class="url">github.com/atharv-namdeo<br>/3d-mapping</span></div></div>
+  </div>
+  <div class="foot"><span>Built on three.js and GaussianSplats3D (MIT), Depth Anything V2 Small and Nerfstudio (Apache-2.0), Google ARCore.</span><span>Team Cyberforge</span></div>
+</section>
+
+</body>
+</html>
