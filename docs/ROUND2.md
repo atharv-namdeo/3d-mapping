@@ -66,6 +66,11 @@ through a wall. Filler words are ignored ("take me to the …").
 the HUD arrow points along the route relative to where you are looking, leaving the route
 re-plans automatically, and multi-stop trips are ordered with nearest-neighbour + 2-opt.
 
+**First visit.** A "Try it" card offers one click per feature with the scene's own examples
+(`scene.json` → `tour`): a search ("nearest fire extinguisher"), a route with auto-walk, and the
+walkable-floor overlay. It is skipped for deep links and recordings, stays closed once closed,
+and can be reopened from the help panel (`?`).
+
 ## 3. What was measured
 
 Run `npm test` (35 tests) and `npm run test:pipeline` (8 tests); CI runs both. The demonstration
