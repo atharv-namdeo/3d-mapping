@@ -370,5 +370,57 @@
       0.9,
       -27.6
     ]
+  },
+  {
+    "id": "water-cooler",
+    "name": "Water cooler",
+    "category": "food",
+    "aliases": [
+      "drinking water",
+      "water dispenser",
+      "water",
+      "ro",
+      "cooler"
+    ],
+    "description": "Steel drinking-water cooler near the orange door at the end of the corridor.",
+    "position": [
+      -30.72,
+      1.0,
+      -30.01
+    ]
+  },
+  {
+    "id": "notice-display",
+    "name": "Digital notice display",
+    "category": "landmark",
+    "aliases": [
+      "tv",
+      "screen",
+      "display",
+      "notice screen",
+      "monitor"
+    ],
+    "description": "Wall-mounted screen above the chairs by the lobby windows.",
+    "position": [
+      -9.68,
+      2.17,
+      24.75
+    ]
+  },
+  {
+    "id": "window-table",
+    "name": "Table by the window",
+    "category": "table",
+    "aliases": [
+      "table",
+      "desk",
+      "reading table"
+    ],
+    "description": "Steel table next to the chairs by the lobby windows.",
+    "position": [
+      -11.37,
+      0.85,
+      24.95
+    ]
   }
 ]
