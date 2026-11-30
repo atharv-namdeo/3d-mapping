@@ -10,7 +10,7 @@ Walk through a building captured with a phone, click a room or search for a plac
 walking route that stays on the real floor and goes around walls and furniture. It runs in the
 browser with nothing to install.
 
-![The live app: a route through the hostel corridor with turn-by-turn guidance](assets/img/shot_hero.jpg)
+![The live app: a route on the floor of the hostel corridor, with the place card and floor map](assets/img/shot_hero.jpg)
 
 | | |
 |---|---|
