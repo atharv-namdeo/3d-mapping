@@ -10,6 +10,8 @@ Walk through a building captured with a phone, click a room or search for a plac
 walking route that stays on the real floor and goes around walls and furniture. It runs in the
 browser with nothing to install.
 
+![The live app: a route through the hostel corridor with turn-by-turn guidance](assets/img/shot_hero.jpg)
+
 | | |
 |---|---|
 | **Live app** | https://atharv-namdeo.github.io/3d-mapping/app/ |
@@ -36,6 +38,8 @@ browser with nothing to install.
 | Route length | within 5 % of the exact 8-connected shortest path |
 | Planning time | 1–2 ms (home), ~35 ms for a 24 m route on a 347 × 504 grid |
 | Hostel photoreal splat, 137 held-out frames | LPIPS 0.23, colour-corrected PSNR 23.6 dB, SSIM 0.82; median 3.9 cm from the fused geometry |
+
+![Planner output on the office floor: the A* grid path (orange) and the final route (blue); the zoom shows a person's width to scale](assets/img/fig_planner.png)
 
 ## Run it
 

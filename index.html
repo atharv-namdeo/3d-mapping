@@ -96,6 +96,15 @@
     .doc span { color: var(--muted); font-size: 14px; }
     .doc .icon { margin: 0; flex: none; }
 
+    .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+    .strip figure { margin: 0; }
+    .strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+    .strip figure.dark img { object-fit: contain; background: #10131a; }
+    .strip figure.light img { object-fit: contain; background: #fff; }
+    .strip figcaption, .plot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .strip figcaption b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 12px; margin-right: 6px; }
+    .plot { margin: 24px 0 0; }
+    .plot img { width: 100%; border-radius: var(--radius); background: #fff; padding: 12px; }
     footer { margin-top: 88px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
@@ -104,6 +113,7 @@
       .g3 { grid-template-columns: 1fr; }
       .capture { grid-template-columns: 1fr; }
       .capture video { max-width: 340px; margin: 0 auto; }
+      .strip { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 16px; }
@@ -216,6 +226,13 @@
           <li><b>Photoreal view <span class="tag">GPU</span></b><span>A Gaussian splat trained from the same photos and positions. It lines up with the map to 3.9 cm without manual alignment.</span></li>
         </ol>
       </div>
+
+      <div class="strip">
+        <figure><img src="assets/img/step_photo.jpg" alt="A PoseCam frame of the hostel lobby" loading="lazy"><figcaption><b>1</b> A PoseCam photo</figcaption></figure>
+        <figure><img src="assets/img/step_depth.png" alt="Estimated depth for the same photo" loading="lazy"><figcaption><b>2</b> Its depth, scale measured</figcaption></figure>
+        <figure class="dark"><img src="assets/img/step_fused.jpg" alt="All frames fused, seen from above" loading="lazy"><figcaption><b>3</b> 1,376 frames fused, from above</figcaption></figure>
+        <figure class="light"><img src="assets/img/tile_walkable.png" alt="Walkable floor, obstacles, the walk and a route" loading="lazy"><figcaption><b>4</b> Walkable floor and a route</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -229,6 +246,10 @@
         <div class="card stat"><div class="n">~35<small>ms</small></div><p>to plan a 24 m route across the office floor</p></div>
         <div class="card stat"><div class="n">3.9<small>cm</small></div><p>median offset between the photoreal view and the map</p></div>
       </div>
+      <figure class="plot">
+        <img src="assets/img/fig_planner.png" alt="Planner output on the office floor: raw grid path and final route" loading="lazy">
+        <figcaption>Real planner output on the office floor. Orange: the A* path on the 5 cm grid. Blue: the final route after shortcuts and rounded corners. In the zoom, the light blue band is a person's width, to scale.</figcaption>
+      </figure>
     </div>
   </section>
 
