@@ -92,7 +92,7 @@ Add another space: create `app/scenes/<id>/scene.json` pointing at a splat `.ply
 
 | Scene | Source |
 |---|---|
-| **Hostel** | Our own capture: one 4-minute PoseCam walk, 1,376 frames, 179 m² of walkable floor, 16 places and zones. Photoreal splat trained from the PoseCam frames and poses. |
+| **Hostel** | Our own capture: one 4-minute PoseCam walk, 1,376 frames, 179 m² of walkable floor, 19 places and zones. Photoreal splat trained from the PoseCam frames and poses. |
 | **Home** | A Gaussian-splat scene from a teammate's training workspace; scale estimated (about ±10 %). |
 | **Office** | Synthetic, 24 × 16 m, built from a known layout to measure accuracy. Labelled as synthetic in the app. |
 
