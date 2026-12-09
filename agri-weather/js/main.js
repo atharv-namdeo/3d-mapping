@@ -301,7 +301,7 @@ async function act(name, arg) {
     case 'help': infoDialog('Keyboard shortcuts', html`<table class="table"><tbody>
       ${[['1 – 4', 'Select mission (scout, spray, seed, sample)'], ['[  ]', 'Previous / next tab'], ['N', 'Jump to now'], ['R', 'Refresh weather'], ['U', 'Cycle units'], ['T', 'Cycle theme'], [',', 'Settings'], ['Ctrl/⌘ K', 'Command palette and place search'], ['?', 'This help'], ['Esc', 'Close dialogs']].map(([k, d]) => html`<tr><td><kbd class="mono">${k}</kbd></td><td>${d}</td></tr>`)}</tbody></table>
       <p class="note">The verdict is the worst of every rule over the whole mission duration. A missing critical input is a CAUTION, never a silent GO. Forecast older than 6 h is CAUTION, older than 24 h or sample data is NO-GO. Decision support only: the operator remains responsible.</p>
-      <p class="note">Data: Open-Meteo.com (CC BY 4.0), RainViewer radar, OpenStreetMap, CARTO, Esri and OpenTopoMap tiles, Leaflet, SunCalc, IBM Plex fonts.</p>`); break;
+      <p class="note">Data: Open-Meteo.com (CC BY 4.0), RainViewer radar, OpenStreetMap, Esri and OpenTopoMap tiles, Leaflet, SunCalc, IBM Plex fonts.</p>`); break;
     case 'mvar': S.mvar = arg; render({ panel: true }); break;
     case 'radar': document.querySelector('[data-map="radar"]')?.click(); window.scrollTo(0, 0); break;
     case 'ack': S.alerts.ackAll(); S.active = S.alerts.active(); renderAlert(); break;

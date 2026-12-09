@@ -47,7 +47,8 @@ export async function fetchJSON(url, o = {}) {
       }
       let reason = '';
       try { reason = (await res.json()).reason || ''; } catch { /* body not JSON */ }
-      const retriable = res.status === 429 || res.status >= 500;
+      // a spent DAILY quota will not recover within our retry window: fail at once instead of burning more requests
+      const retriable = (res.status === 429 && !/daily|tomorrow/i.test(reason)) || res.status >= 500;
       lastErr = new HttpError(`HTTP ${res.status}${reason ? `: ${reason}` : ''}`, { status: res.status, retriable });
       if (!retriable) { br.fails = 0; throw lastErr; } // client error: the service is fine, our request is not
     } catch (e) {

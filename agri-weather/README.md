@@ -65,6 +65,7 @@ The edge service binds to `127.0.0.1` by default and **refuses to start on anoth
 * **Decision support, not a safety system.** The operator remains responsible. The rover must not rely on the weather link alone for protective stops (use on-board wind / tilt / rain sensing).
 * Crop, soil and spray-product parameters are **generic reference values**, not agronomic advice for your cultivar or label. Override them in Settings.
 * The 15-minute rain nowcast is **model output** (interpolated outside central Europe, North America and Japan), not radar. The radar loop on the map (RainViewer) shows observed rain but is ~10 minutes old and has no forecast outside its coverage.
+* The map weather field is a coarse model grid (about 10 km), not station data. It uses one Open-Meteo request per view (up to 20 points, cached 30 min); when the free daily quota is spent the field shows a message and falls back to cached values, while verdicts keep working from the main forecast.
 * There is no lightning detector: the thunderstorm signal is inferred from CAPE, lifted index and weather codes.
 * The powdery-mildew model is simplified; the barometric outlook is a rule-of-thumb heuristic (deliberately not the Zambretti algorithm); battery temperature is an estimate unless a sensor reports it; energy and trafficability are planning aids. Calibrate them with measured values.
 * Optical-flow radar nowcasting and a spray drift-buffer calculator are not implemented (see `docs/FEATURES.md`).
@@ -72,6 +73,6 @@ The edge service binds to `127.0.0.1` by default and **refuses to start on anoth
 
 ## Data, models and licences
 
-Forecast data © [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0) from ECMWF IFS and AIFS (AI), NOAA GFS / GEFS, DWD ICON, Environment Canada GEM, UK Met Office, Météo-France, JMA and CMA. Radar © [RainViewer](https://www.rainviewer.com). Map tiles © OpenStreetMap contributors, CARTO, Esri, OpenTopoMap. Libraries: [Leaflet](https://leafletjs.com) (BSD-2), [SunCalc](https://github.com/mourner/suncalc) (BSD-2). Fonts: IBM Plex (SIL OFL). Algorithms follow published references: FAO-56 (Allen et al.), Stull (2011) wet-bulb, Rothfusz heat index, NWS wind chill, Smith / Hutton blight criteria, Liu–Jordan plane-of-array.
+Forecast data © [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0) from ECMWF IFS and AIFS (AI), NOAA GFS / GEFS, DWD ICON, Environment Canada GEM, UK Met Office, Météo-France, JMA and CMA. Radar © [RainViewer](https://www.rainviewer.com). Map tiles © OpenStreetMap contributors, Esri, OpenTopoMap. Libraries: [Leaflet](https://leafletjs.com) (BSD-2), [SunCalc](https://github.com/mourner/suncalc) (BSD-2). Fonts: IBM Plex (SIL OFL). Algorithms follow published references: FAO-56 (Allen et al.), Stull (2011) wet-bulb, Rothfusz heat index, NWS wind chill, Smith / Hutton blight criteria, Liu–Jordan plane-of-array.
 
 Open-Meteo's free API is for non-commercial use; a commercial deployment needs their paid plan.

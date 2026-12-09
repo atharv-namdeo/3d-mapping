@@ -215,3 +215,16 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--accent);
   #printsheet h1 { font-size: 18px; margin: 0 0 6px; } #printsheet .table th, #printsheet .table td { border-bottom: 1px solid #999; padding: 4px 6px 4px 0; color: #000; }
   #printsheet .mono { font-family: monospace; word-break: break-word; }
 }
+
+/* ---- map weather field ---- */
+.mapctl.tl2 { top: 54px; left: 56px; }
+.wxm-wrap { overflow: visible; }
+.wxm { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.wxm .wxv { font: 700 11px var(--font-mono); padding: 1px 5px; border-radius: 3px; background: color-mix(in srgb, var(--bg) 78%, transparent); border: 1px solid var(--c, var(--line-2)); color: var(--text); white-space: nowrap; }
+.wxm svg { display: block; }
+.wxbar { max-width: min(70vw, 460px); }
+.wxbar .spin { width: 10px; height: 10px; border: 2px solid var(--line-2); border-top-color: var(--accent); border-radius: 50%; animation: wxspin .8s linear infinite; }
+@keyframes wxspin { to { transform: rotate(360deg); } }
+.wxpop .leaflet-popup-content-wrapper, .wxpop .leaflet-popup-tip { background: var(--surface); color: var(--text); border: 1px solid var(--line-2); border-radius: var(--r); }
+.wxp { font: 12px var(--font-mono); } .wxp table { margin: 6px 0; border-collapse: collapse; } .wxp td { padding: 1px 10px 1px 0; } .wxp td:first-child { color: var(--faint); } .wxp .btn { margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .wxbar .spin { animation: none; } }

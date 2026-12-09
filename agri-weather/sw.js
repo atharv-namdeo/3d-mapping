@@ -4,7 +4,7 @@ const VERSION = 'agrowx-v1';
 const TILES = 'agrowx-tiles-v1';
 const SHELL = ['./', 'index.html', 'css/tokens.css', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'js/main.js'];
 const API = /(open-meteo\.com|rainviewer\.com|rainviewer)/;
-const TILE = /(basemaps\.cartocdn\.com|arcgisonline\.com|opentopomap\.org|tile\.openstreetmap\.org)/;
+const TILE = /(arcgisonline\.com|opentopomap\.org|tile\.openstreetmap\.org)/;
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

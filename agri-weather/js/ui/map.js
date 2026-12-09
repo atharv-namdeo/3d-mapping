@@ -4,22 +4,35 @@ import { html, setHTML, $ } from './dom.js';
 import { ICON } from './icons.js';
 import { raw } from './dom.js';
 import { fmtHM } from '../core/timefmt.js';
-import { fmtU, compass16 } from '../core/units.js';
+import { fmtU, fmt, unitLabel, compass16 } from '../core/units.js';
 import { isNum } from '../core/stats.js';
+import { createWxLayer, WX_VARS } from './wxlayer.js';
+import { getProbe } from '../api/wxgrid.js';
 
+// Keyless, CORS-enabled tile sources. (CARTO's dark_all now answers "API KEY REQUIRED" tiles, so the dark base is Esri's Dark Gray canvas.)
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services';
 const BASES = {
-  dark: { label: 'Dark', url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', o: { subdomains: 'abcd', maxZoom: 19, attribution: '© OpenStreetMap contributors © CARTO' } },
-  sat: { label: 'Satellite', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', o: { maxZoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' } },
-  topo: { label: 'Terrain', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', o: { subdomains: 'abc', maxZoom: 17, attribution: '© OpenStreetMap contributors, SRTM · style © OpenTopoMap (CC-BY-SA)' } },
+  dark: { label: 'Dark', url: `${ESRI}/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, o: { maxNativeZoom: 16, maxZoom: 19, attribution: 'Tiles © Esri, HERE, Garmin, © OpenStreetMap contributors' }, labels: `${ESRI}/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}` },
+  sat: { label: 'Satellite', url: `${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`, o: { maxNativeZoom: 19, maxZoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' } },
+  topo: { label: 'Terrain', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', o: { subdomains: 'abc', maxNativeZoom: 17, maxZoom: 19, attribution: '© OpenStreetMap contributors, SRTM · style © OpenTopoMap (CC-BY-SA)' } },
   osm: { label: 'Streets', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', o: { maxZoom: 19, attribution: '© OpenStreetMap contributors' } },
 };
 
 export function createMap(el, S, act) {
   if (typeof L === 'undefined') { setHTML(el, html`<div class="empty" style="margin:20px">Map library failed to load. Verdicts are unaffected.</div>`); return { update() {}, resize() {} }; }
-  const map = L.map(el, { zoomControl: true, attributionControl: true, worldCopyJump: true, zoomSnap: 0.5 }).setView([S.cfg.location.lat, S.cfg.location.lon], 13);
+  const map = L.map(el, { zoomControl: true, attributionControl: true, worldCopyJump: true, zoomSnap: 0.5 }).setView([S.cfg.location.lat, S.cfg.location.lon], 10);
   let baseKey = 'dark';
-  let base = null;
-  const setBase = (k) => { baseKey = k; if (base) map.removeLayer(base); base = L.tileLayer(BASES[k].url, BASES[k].o).addTo(map); base.bringToBack(); S.baseKey = k; draw(); };
+  let base = null; let labels = null;
+  const setBase = (k) => {
+    baseKey = k;
+    if (base) map.removeLayer(base);
+    if (labels) { map.removeLayer(labels); labels = null; }
+    base = L.tileLayer(BASES[k].url, BASES[k].o).addTo(map); base.bringToBack(); S.baseKey = k;
+    if (BASES[k].labels) labels = L.tileLayer(BASES[k].labels, { ...BASES[k].o, attribution: '', zIndex: 4, pane: 'overlayPane' }).addTo(map);
+    draw();
+  };
+  const wx = createWxLayer(map, S, act);
+  wx.onChange(() => renderControls());
 
   // ---- radar ----
   const radar = { on: false, frames: [], idx: 0, layer: null, timer: null, host: '', playing: true, loadedAt: 0 };
@@ -97,6 +110,13 @@ export function createMap(el, S, act) {
   }
 
   // ---- controls ----
+  function wxStatus() {
+    const w = wx.state();
+    if (w.v === 'off') return '';
+    const msg = w.hint || w.error;
+    const lab = wx.label();
+    return html`<div class="mapctl br"><div class="radarbar wxbar" role="status">${w.loading ? html`<span class="spin" aria-hidden="true"></span>` : ''}<span>${msg || (w.loading && !lab ? 'Loading weather field…' : lab)}</span>${!w.loading && w.error ? html`<button class="btn sm" data-map="wxretry">Retry</button>` : ''}</div></div>`;
+  }
   const ctl = $('#mapctl');
   function renderControls() {
     if (!ctl) return;
@@ -105,6 +125,8 @@ export function createMap(el, S, act) {
     const isNow = f && radar.idx >= (radar.nowcastFrom ?? 1e9);
     setHTML(ctl, html`
       <div class="mapctl tl"><div class="seg" role="group" aria-label="Basemap">${Object.entries(BASES).map(([k, b]) => html`<button data-map="base" data-arg="${k}" aria-pressed="${baseKey === k}">${b.label}</button>`)}</div></div>
+      <div class="mapctl tl2"><div class="seg" role="group" aria-label="Weather field">${WX_VARS.map(([k, l]) => html`<button data-map="wx" data-arg="${k}" aria-pressed="${wx.state().v === k}">${l}</button>`)}</div></div>
+      ${wxStatus()}
       <div class="mapctl tr">
         <button class="btn iconbtn" data-map="radar" aria-pressed="${radar.on}" title="Radar (RainViewer)" aria-label="Toggle radar" style="${radar.on ? 'border-color:var(--accent);color:var(--accent)' : ''}">${raw(ICON.radar)}</button>
         <button class="btn iconbtn" data-map="locate" title="Use my position" aria-label="Use my position">${raw(ICON.locate)}</button>
@@ -121,6 +143,8 @@ export function createMap(el, S, act) {
     const a = b.dataset.map;
     if (a === 'base') setBase(b.dataset.arg);
     else if (a === 'radar') setRadar(!radar.on);
+    else if (a === 'wx') { const v = b.dataset.arg; wx.setVar(v); renderControls(); }
+    else if (a === 'wxretry') wx.reload();
     else if (a === 'play') { radar.playing = !radar.playing; play(); draw(); }
     else if (a === 'locate') {
       if (!navigator.geolocation) { act('toast', 'Geolocation is not available'); return; }
@@ -140,17 +164,33 @@ export function createMap(el, S, act) {
     const p = [Number(e.latlng.lat.toFixed(5)), Number(e.latlng.lng.toFixed(5))];
     if (drawing) { drawing.push(p); draw(); }
     else if (picking) { picking = false; draw(); act('setLocation', { lat: p[0], lon: p[1], name: '' }); }
+    else probe(e.latlng);
   });
+  async function probe(ll) {
+    const lat = +ll.lat.toFixed(4); const lon = +ll.lng.toFixed(4);
+    const pop = L.popup({ className: 'wxpop', maxWidth: 260 }).setLatLng(ll).setContent('<div class="wxp">Reading model…</div>').openOn(map);
+    try {
+      const c = await getProbe(lat, lon); const sys = S.cfg.units; const u = (k) => unitLabel(sys, k);
+      const row = (l, v) => `<tr><td>${l}</td><td>${v}</td></tr>`;
+      pop.setContent(`<div class="wxp"><b>${lat.toFixed(3)}, ${lon.toFixed(3)}</b><table>
+        ${row('Temp', `${fmt(sys, 'temp', c.t2, 1)} ${u('temp')}`)}${row('Wind', `${fmt(sys, 'speed', c.w, 0)} ${u('speed')} ${compass16(c.wd)}`)}
+        ${row('Gust', `${fmt(sys, 'speed', c.gust, 0)} ${u('speed')}`)}${row('Rain', `${fmt(sys, 'rate', c.pr, 1)} ${u('rate')}`)}
+        ${row('Cloud', isNum(c.cloud) ? `${Math.round(c.cloud)}%` : '–')}${row('RH', isNum(c.rh) ? `${Math.round(c.rh)}%` : '–')}</table>
+        <button class="btn sm primary" data-use="1">Use as rover location</button></div>`);
+      pop.getElement()?.querySelector('[data-use]')?.addEventListener('click', () => { map.closePopup(); act('setLocation', { lat, lon, name: '' }); });
+    } catch (err) { pop.setContent(`<div class="wxp">Reading unavailable: ${String(err.message).replace(/[<>&]/g, '')}</div>`); }
+  }
   map.on('contextmenu', (e) => { act('setLocation', { lat: +e.latlng.lat.toFixed(5), lon: +e.latlng.lng.toFixed(5), name: '' }); });
 
   new ResizeObserver(() => map.invalidateSize()).observe(el);
   setBase('dark');
+  wx.setVar('wind');
 
   return {
     update() {
       const key = `${S.cfg.location.lat},${S.cfg.location.lon}`;
       if (key !== followed) { followed = key; map.setView([S.cfg.location.lat, S.cfg.location.lon], Math.max(map.getZoom(), 12)); }
-      draw();
+      draw(); wx.refresh();
     },
     fit(poly) { if (poly && poly.length) map.fitBounds(L.latLngBounds(poly), { maxZoom: 17, padding: [30, 30] }); },
     resize() { map.invalidateSize(); },

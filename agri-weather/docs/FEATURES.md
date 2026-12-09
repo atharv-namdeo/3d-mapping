@@ -50,7 +50,8 @@
 ## Console
 | | Feature |
 |---|---|
-| ✅ | Leaflet map: 4 basemaps, RainViewer radar loop, rover marker with wind arrow, field polygons, draw / pick location, geolocation |
+| ✅ | Leaflet map: 4 keyless basemaps, RainViewer radar loop, rover marker with wind arrow, field polygons, draw / pick location, geolocation |
+| 🟡 | Real-data weather field on the map: wind (coloured by the rover's own limits), temperature, rain, cloud and humidity at a grid of model points (Open-Meteo, ≤20 points per view, follows the timeline cursor), plus click-to-probe with "Use as rover location". Model resolution is ~10 km, so it is hidden when zoomed in past z11; it is regional guidance, not a local measurement. Free-tier quota exhaustion is shown in the UI and cached values are used when available |
 | ✅ | Command palette with place search; keyboard shortcuts; metric / imperial / knots |
 | ✅ | Night, sunlight and red night-vision themes (verdict shown by symbol and word, not colour alone) |
 | ✅ | Decision log, METAR-style brief, printable briefing, CSV exports (forecast, log, telemetry), settings import / export |
