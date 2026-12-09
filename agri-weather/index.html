@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self'; connect-src 'self' https: http: ws: wss:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0f12">
+<title>AgroWX · Rover weather console</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="boot" id="boot">AgroWX · initialising</div>
+<noscript><p style="padding:2rem;font-family:sans-serif">AgroWX needs JavaScript.</p></noscript>
+<div class="app" id="app">
+  <header class="topbar" id="topbar"></header>
+  <div id="alertbar" hidden></div>
+  <main>
+    <aside class="rail" id="rail" aria-label="Verdict and conditions"></aside>
+    <section class="stage">
+      <div class="mapwrap"><div id="map" aria-label="Map"></div><div id="mapctl"></div></div>
+      <div class="timeline" id="timeline"></div>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Detail views"></nav>
+      <div class="panel" id="panel" role="tabpanel" tabindex="-1"></div>
+    </section>
+  </main>
+</div>
+<div id="overlay"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<section id="printsheet" aria-hidden="true"></section>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "AgroWX Rover Weather Console",
+  "short_name": "AgroWX",
+  "description": "Go / Caution / No-Go weather decision support for an agricultural rover",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f12",
+  "theme_color": "#0b0f12",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,24 @@
+# systemd unit for a Linux field gateway. Install: copy the project to /opt/agrowx, create /etc/agrowx.env (TOKEN=..., LAT=..., LON=...),
+# then: systemctl enable --now agrowx-edge
+[Unit]
+Description=AgroWX edge weather service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agrowx
+EnvironmentFile=/etc/agrowx.env
+Environment=HOST=0.0.0.0 PORT=8787 DATA_DIR=/var/lib/agrowx
+WorkingDirectory=/opt/agrowx
+ExecStart=/usr/bin/node server/edge.mjs
+Restart=always
+RestartSec=3
+StateDirectory=agrowx
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/agrowx
+
+[Install]
+WantedBy=multi-user.target

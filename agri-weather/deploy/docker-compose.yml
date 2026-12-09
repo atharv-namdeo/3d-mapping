@@ -1,0 +1,18 @@
+# TOKEN is required because the service listens on all interfaces. Put it in a .env file next to this one.
+services:
+  agrowx:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    restart: unless-stopped
+    ports: ["8787:8787"]
+    environment:
+      TOKEN: ${TOKEN:?set TOKEN in .env}
+      LAT: ${LAT:-19.9975}
+      LON: ${LON:-73.7898}
+      PLACE: ${PLACE:-Field}
+    volumes: ["agrowx-data:/data"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  agrowx-data: {}

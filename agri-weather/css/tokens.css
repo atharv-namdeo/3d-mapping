@@ -1,0 +1,105 @@
+/* AgroWX design tokens. Three modes: night (default), sun (bright daylight), red (night-vision, luminance only). */
+@font-face { font-family: 'Plex Cond'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-sans-condensed-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Cond'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-sans-condensed-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Cond'; font-weight: 600; font-display: swap; src: url('../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Cond'; font-weight: 700; font-display: swap; src: url('../fonts/ibm-plex-sans-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Mono'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Mono'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Mono'; font-weight: 600; font-display: swap; src: url('../fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
+
+:root {
+  --font-ui: 'Plex Cond', 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-mono: 'Plex Mono', 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --r: 3px;
+
+  /* night */
+  --bg: #080c0f;
+  --surface: #0e1418;
+  --surface-2: #131b21;
+  --surface-3: #19232b;
+  --line: #1e2a33;
+  --line-2: #2b3a46;
+  --text: #e6edf2;
+  --muted: #8a9aa7;
+  --faint: #5a6b78;
+  --accent: #5ec8e5;
+  --accent-ink: #04222b;
+  --go: #2fd6a3;
+  --caution: #f0b429;
+  --nogo: #ff5c39;
+  --go-ink: #03261b;
+  --caution-ink: #2b1f00;
+  --nogo-ink: #2d0c04;
+  --c-temp: #ff9d5c;
+  --c-dew: #5ec8e5;
+  --c-wind: #5ec8e5;
+  --c-gust: #b4a1ff;
+  --c-rain: #4f8dff;
+  --c-soil: #c9a46a;
+  --c-solar: #f0d24a;
+  --c-batt: #2fd6a3;
+  --night-shade: rgba(0, 0, 0, 0.28);
+  --map-filter: none;
+  color-scheme: dark;
+}
+
+:root[data-theme='sun'] {
+  --bg: #e9ebe6;
+  --surface: #ffffff;
+  --surface-2: #f5f6f2;
+  --surface-3: #e8ebe4;
+  --line: #c8ccc3;
+  --line-2: #9aa095;
+  --text: #0b0d0c;
+  --muted: #3f4742;
+  --faint: #59625b;
+  --accent: #00598f;
+  --accent-ink: #ffffff;
+  --go: #00795a;
+  --caution: #8a5a00;
+  --nogo: #b3261e;
+  --go-ink: #ffffff;
+  --caution-ink: #ffffff;
+  --nogo-ink: #ffffff;
+  --c-temp: #c2410c;
+  --c-dew: #00598f;
+  --c-wind: #00598f;
+  --c-gust: #5b3fb5;
+  --c-rain: #1d4ed8;
+  --c-soil: #7a5a1e;
+  --c-solar: #a16207;
+  --c-batt: #00795a;
+  --night-shade: rgba(20, 30, 40, 0.1);
+  color-scheme: light;
+}
+
+:root[data-theme='red'] {
+  --bg: #000000;
+  --surface: #0a0000;
+  --surface-2: #120101;
+  --surface-3: #1a0202;
+  --line: #2c0504;
+  --line-2: #4a0a07;
+  --text: #ff4a36;
+  --muted: #c2301f;
+  --faint: #7d1d12;
+  --accent: #ff5a45;
+  --accent-ink: #000;
+  --go: #d63a26;
+  --caution: #ff6e57;
+  --nogo: #ff9a88;
+  --go-ink: #000;
+  --caution-ink: #000;
+  --nogo-ink: #000;
+  --c-temp: #ff6a55;
+  --c-dew: #c2301f;
+  --c-wind: #ff4a36;
+  --c-gust: #ff8a78;
+  --c-rain: #d63a26;
+  --c-soil: #b02a1a;
+  --c-solar: #ff7a66;
+  --c-batt: #d63a26;
+  --night-shade: rgba(0, 0, 0, 0.5);
+  --map-filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(0.75);
+  color-scheme: dark;
+}

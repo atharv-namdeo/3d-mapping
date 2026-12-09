@@ -1,0 +1,14 @@
+{
+  "name": "agrowx",
+  "version": "1.0.0",
+  "description": "AgroWX — weather decision-support console and edge service for an agricultural rover",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/edge.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve:static": "python3 -m http.server 8090"
+  },
+  "engines": { "node": ">=20" }
+}
